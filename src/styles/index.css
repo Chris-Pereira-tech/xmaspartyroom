@@ -1,0 +1,218 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Fredoka', ui-rounded, 'Hiragino Maru Gothic ProN', sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --color-midnight: #071026;
+  --color-night-indigo: #0d1b3e;
+  --color-pine: #14532d;
+  --color-candy: #e11d48;
+  --color-gold: #fbbf24;
+  --color-snow: #f8fafc;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #071026;
+    color: #f8fafc;
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background: linear-gradient(180deg, #060d20 0%, #0b1838 45%, #0f2347 100%);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  /* High-contrast accessible focus ring */
+  :where(a[href], button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid #fbbf24;
+    outline-offset: 3px;
+  }
+}
+
+/* Native <dialog> scroll containment & backdrop styling */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: min(92vw, 32rem);
+  max-height: 90dvh;
+  overflow: visible;
+}
+
+dialog::backdrop {
+  background: rgba(4, 9, 24, 0.76);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Slow festive twinkle for string lights & stars (well below 3 flashes/sec WCAG limit) */
+@keyframes light-twinkle-a {
+  0%,
+  45%,
+  100% {
+    opacity: 1;
+    filter: brightness(1.15);
+  }
+  55%,
+  90% {
+    opacity: 0.42;
+    filter: brightness(0.75);
+  }
+}
+
+@keyframes light-twinkle-b {
+  0%,
+  45%,
+  100% {
+    opacity: 0.45;
+    filter: brightness(0.75);
+  }
+  55%,
+  90% {
+    opacity: 1;
+    filter: brightness(1.15);
+  }
+}
+
+@keyframes star-shimmer {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes today-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.85), 0 0 18px rgba(251, 191, 36, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(251, 191, 36, 1), 0 0 28px rgba(251, 191, 36, 0.78);
+  }
+}
+
+@keyframes door-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px) rotate(-2deg);
+  }
+  40% {
+    transform: translateX(5px) rotate(2deg);
+  }
+  60% {
+    transform: translateX(-4px) rotate(-1deg);
+  }
+  80% {
+    transform: translateX(4px) rotate(1deg);
+  }
+}
+
+.animate-light-a {
+  animation: none;
+}
+
+.animate-light-b {
+  animation: none;
+}
+
+.animate-star {
+  opacity: 0.7;
+}
+
+.animate-today-glow {
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.95), 0 0 22px rgba(251, 191, 36, 0.55);
+}
+
+.animate-door-shake {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-light-a {
+    animation: light-twinkle-a 2.8s ease-in-out infinite;
+  }
+
+  .animate-light-b {
+    animation: light-twinkle-b 2.8s ease-in-out infinite;
+  }
+
+  .animate-star {
+    animation: star-shimmer var(--star-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--star-delay, 0s);
+  }
+
+  .animate-today-glow {
+    animation: today-pulse 2.4s ease-in-out infinite;
+  }
+
+  .animate-door-shake {
+    animation: door-shake 0.42s ease-in-out;
+  }
+}
+
+/* Pause decorative CSS animations when page tab is hidden */
+[data-page-hidden='true'] .animate-light-a,
+[data-page-hidden='true'] .animate-light-b,
+[data-page-hidden='true'] .animate-star,
+[data-page-hidden='true'] .animate-today-glow {
+  animation-play-state: paused;
+}
+
+/* 3D Advent Door Flip Utilities */
+.door-perspective {
+  perspective: 900px;
+}
+
+.door-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door-card-inner {
+    transition: none;
+  }
+}
+
+.door-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.door-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.door-face-back {
+  transform: rotateY(180deg);
+}

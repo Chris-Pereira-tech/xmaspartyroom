@@ -1,81 +1,60 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
-import { ParallaxBackground } from './components/ParallaxBackground';
-import { StringLights } from './components/StringLights';
-import { SnowCanvas } from './components/SnowCanvas';
-import { HeroSnowballFight } from './components/HeroSnowballFight';
-import { RoomModal, type RoomModalMode } from './components/RoomModal';
-import { Footer } from './components/Footer';
-import { APP_CONFIG } from './config/appConfig';
-import { useReducedMotionAndVisibility } from './hooks/useReducedMotionAndVisibility';
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import { PageShell } from './components/PageShell';
+import { CreateRoomPage } from './pages/CreateRoomPage';
+import { GamesPage } from './pages/GamesPage';
+import { HostSettingsPage } from './pages/HostSettingsPage';
+import { JoinRoomPage } from './pages/JoinRoomPage';
+import { LandingPage } from './pages/LandingPage';
+import { RoomLayout } from './pages/RoomLayout';
+import { RoomLobbyPage } from './pages/RoomLobbyPage';
+import { RoomPlaceholderPage } from './pages/RoomPlaceholderPage';
+import { SecretSantaPage } from './pages/SecretSantaPage';
 
-const AdventCalendar = lazy(() =>
-  import('./components/AdventCalendar').then((m) => ({ default: m.AdventCalendar }))
-);
-
-const FeaturePreview = lazy(() =>
-  import('./components/FeaturePreview').then((m) => ({ default: m.FeaturePreview }))
-);
-
-function SectionFallback() {
+function NotFoundPage() {
   return (
-    <div className="mx-auto my-12 h-64 w-full max-w-6xl px-4 sm:px-6" aria-hidden="true">
-      <div className="h-full w-full rounded-[2rem] border border-white/10 bg-slate-900/40" />
-    </div>
+    <PageShell>
+      <div className="mx-auto max-w-md rounded-3xl border-2 border-white/85 bg-white/95 p-7 text-center shadow-xl">
+        <h1 className="font-script text-3xl text-[#24194d]">Page Not Found</h1>
+        <p className="mt-2 text-sm text-[#4a3b86]">
+          That sleigh trail doesn&apos;t exist. Head back home to create or join a room.
+        </p>
+        <Link
+          to="/"
+          className="font-condensed mt-5 inline-flex min-h-[44px] items-center rounded-full border-2 border-white bg-[#5b4b9a] px-6 py-2 text-sm font-bold tracking-wider text-white uppercase shadow"
+        >
+          Back to Home
+        </Link>
+      </div>
+    </PageShell>
   );
 }
 
 export function App() {
-  const { prefersReducedMotion, isPageHidden } = useReducedMotionAndVisibility();
-  const [roomModalMode, setRoomModalMode] = useState<RoomModalMode>(null);
-
-  useEffect(() => {
-    document.title = `${APP_CONFIG.name} — ${APP_CONFIG.headline}`;
-  }, []);
-
   return (
-    <div
-      id="top"
-      data-page-hidden={isPageHidden ? 'true' : 'false'}
-      className="relative min-h-[100svh] w-full overflow-x-clip text-slate-100"
-    >
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-amber-400 focus:px-4 focus:py-2 focus:font-bold focus:text-slate-950"
-      >
-        Skip to content
-      </a>
-
-      <ParallaxBackground prefersReducedMotion={prefersReducedMotion} />
-      <SnowCanvas
-        prefersReducedMotion={prefersReducedMotion}
-        isPageHidden={isPageHidden}
-      />
-      <StringLights />
-
-      <main id="main-content" className="relative z-20">
-        <HeroSnowballFight
-          prefersReducedMotion={prefersReducedMotion}
-          isPageHidden={isPageHidden}
-          onOpenRoomModal={(mode) => setRoomModalMode(mode)}
-        />
-
-        <Suspense fallback={<SectionFallback />}>
-          <AdventCalendar prefersReducedMotion={prefersReducedMotion} />
-        </Suspense>
-
-        <Suspense fallback={<SectionFallback />}>
-          <FeaturePreview prefersReducedMotion={prefersReducedMotion} />
-        </Suspense>
-      </main>
-
-      <Footer />
-
-      <RoomModal
-        mode={roomModalMode}
-        onClose={() => setRoomModalMode(null)}
-        onSwitchMode={(next) => setRoomModalMode(next)}
-      />
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/create" element={<CreateRoomPage />} />
+        <Route path="/join" element={<JoinRoomPage />} />
+        <Route path="/r/:code" element={<RoomLayout />}>
+          <Route index element={<RoomLobbyPage />} />
+          <Route path="santa" element={<SecretSantaPage />} />
+          <Route path="games" element={<GamesPage />} />
+          <Route
+            path="gallery"
+            element={
+              <RoomPlaceholderPage
+                title="Shared Photo Album"
+                phaseLabel="Phase 4"
+                description="Compressed photo uploads, lightbox, slideshow, and ZIP album download arrive in Phase 4."
+              />
+            }
+          />
+          <Route path="host" element={<HostSettingsPage />} />
+        </Route>
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

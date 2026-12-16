@@ -1,21 +1,26 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-display: 'Fredoka', ui-rounded, 'Hiragino Maru Gothic ProN', sans-serif;
-  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --color-midnight: #071026;
-  --color-night-indigo: #0d1b3e;
-  --color-pine: #14532d;
-  --color-candy: #e11d48;
-  --color-gold: #fbbf24;
-  --color-snow: #f8fafc;
+  --font-script: 'Pacifico', 'Brush Script MT', cursive;
+  --font-condensed: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --color-lavender: #8b7fc7;
+  --color-violet: #5b4b9a;
+  --color-violet-ink: #24194d;
+  --color-dusk-pink: #f3c9d8;
+  --color-peach: #fbd9c0;
+  --color-window-gold: #ffc96b;
+  --color-candy-red: #d6403f;
+  --color-pine-green: #2f6b4f;
+  --color-snow: #ffffff;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #071026;
-    color: #f8fafc;
+    background-color: #5b4b9a;
+    color: #24194d;
     font-family: var(--font-body);
     overflow-x: clip;
   }
@@ -29,23 +34,34 @@
   body {
     margin: 0;
     min-height: 100svh;
-    background: linear-gradient(180deg, #060d20 0%, #0b1838 45%, #0f2347 100%);
+    background: linear-gradient(180deg, #5b4b9a 0%, #8b7fc7 36%, #f3c9d8 74%, #fbd9c0 100%);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 
   h1,
-  h2,
+  h2 {
+    font-family: var(--font-script);
+  }
+
   h3,
   h4 {
-    font-family: var(--font-display);
+    font-family: var(--font-body);
   }
 
   /* High-contrast accessible focus ring */
   :where(a[href], button, input, select, textarea, [tabindex]):focus-visible {
-    outline: 3px solid #fbbf24;
+    outline: 3px solid #ffc96b;
     outline-offset: 3px;
   }
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-condensed {
+  font-family: var(--font-condensed);
 }
 
 /* Native <dialog> scroll containment & backdrop styling */
@@ -61,24 +77,24 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background: rgba(4, 9, 24, 0.76);
-  backdrop-filter: blur(6px);
+  background: rgba(36, 25, 77, 0.72);
+  backdrop-filter: blur(8px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
-/* Slow festive twinkle for string lights & stars (well below 3 flashes/sec WCAG limit) */
+/* Slow festive twinkle for chalet string lights & stars (< 0.4 Hz) */
 @keyframes light-twinkle-a {
   0%,
   45%,
   100% {
     opacity: 1;
-    filter: brightness(1.15);
+    filter: brightness(1.12);
   }
   55%,
   90% {
-    opacity: 0.42;
-    filter: brightness(0.75);
+    opacity: 0.48;
+    filter: brightness(0.82);
   }
 }
 
@@ -86,13 +102,13 @@ dialog::backdrop {
   0%,
   45%,
   100% {
-    opacity: 0.45;
-    filter: brightness(0.75);
+    opacity: 0.5;
+    filter: brightness(0.82);
   }
   55%,
   90% {
     opacity: 1;
-    filter: brightness(1.15);
+    filter: brightness(1.12);
   }
 }
 
@@ -111,10 +127,10 @@ dialog::backdrop {
 @keyframes today-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.85), 0 0 18px rgba(251, 191, 36, 0.45);
+    box-shadow: 0 0 0 2px rgba(255, 201, 107, 0.9), 0 0 20px rgba(255, 201, 107, 0.55);
   }
   50% {
-    box-shadow: 0 0 0 4px rgba(251, 191, 36, 1), 0 0 28px rgba(251, 191, 36, 0.78);
+    box-shadow: 0 0 0 4px rgba(255, 201, 107, 1), 0 0 32px rgba(255, 201, 107, 0.85);
   }
 }
 
@@ -137,6 +153,25 @@ dialog::backdrop {
   }
 }
 
+@keyframes box-shake {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  20% {
+    transform: rotate(-7deg) scale(1.04);
+  }
+  40% {
+    transform: rotate(7deg) scale(1.06);
+  }
+  60% {
+    transform: rotate(-5deg) scale(1.04);
+  }
+  80% {
+    transform: rotate(4deg) scale(1.02);
+  }
+}
+
 .animate-light-a {
   animation: none;
 }
@@ -146,14 +181,15 @@ dialog::backdrop {
 }
 
 .animate-star {
-  opacity: 0.7;
+  opacity: 0.72;
 }
 
 .animate-today-glow {
-  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.95), 0 0 22px rgba(251, 191, 36, 0.55);
+  box-shadow: 0 0 0 3px rgba(255, 201, 107, 0.95), 0 0 22px rgba(255, 201, 107, 0.65);
 }
 
-.animate-door-shake {
+.animate-door-shake,
+.animate-box-shake {
   animation: none;
 }
 
@@ -177,6 +213,10 @@ dialog::backdrop {
 
   .animate-door-shake {
     animation: door-shake 0.42s ease-in-out;
+  }
+
+  .animate-box-shake {
+    animation: box-shake 0.48s ease-in-out;
   }
 }
 
@@ -215,4 +255,32 @@ dialog::backdrop {
 
 .door-face-back {
   transform: rotateY(180deg);
+}
+
+/* Accessible visually-hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Post-interaction form field validation styling */
+.xmas-input {
+  min-height: 48px;
+  font-size: max(1rem, 1em);
+}
+
+.xmas-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #d6403f;
+  background-color: #fff2f2;
+}
+
+.xmas-input:is(:user-valid, .user-valid-fallback) {
+  border-color: #2f6b4f;
 }

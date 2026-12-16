@@ -27,50 +27,50 @@ const TYPE_STYLES: Record<
 > = {
   joke: {
     label: 'Holiday Joke',
-    bg: 'bg-amber-400/20',
-    text: 'text-amber-200',
-    border: 'border-amber-300/40',
+    bg: 'bg-[#ffc96b]/35',
+    text: 'text-[#24194d]',
+    border: 'border-[#e0a23b]',
   },
   'fun fact': {
     label: 'Fun Fact',
-    bg: 'bg-sky-400/20',
-    text: 'text-sky-200',
-    border: 'border-sky-300/40',
+    bg: 'bg-[#8b7fc7]/22',
+    text: 'text-[#24194d]',
+    border: 'border-[#8b7fc7]/55',
   },
   'carol trivia': {
     label: 'Carol Trivia',
-    bg: 'bg-fuchsia-400/20',
-    text: 'text-fuchsia-200',
-    border: 'border-fuchsia-300/40',
+    bg: 'bg-[#f3c9d8]/65',
+    text: 'text-[#24194d]',
+    border: 'border-[#d6403f]/40',
   },
   'mini challenge': {
     label: 'Mini Challenge',
-    bg: 'bg-emerald-400/20',
-    text: 'text-emerald-200',
-    border: 'border-emerald-300/40',
+    bg: 'bg-[#2f6b4f]/15',
+    text: 'text-[#1b4331]',
+    border: 'border-[#2f6b4f]/45',
   },
   'recipe idea': {
     label: 'Recipe Idea',
-    bg: 'bg-orange-400/20',
-    text: 'text-orange-200',
-    border: 'border-orange-300/40',
+    bg: 'bg-[#fbd9c0]/80',
+    text: 'text-[#24194d]',
+    border: 'border-[#e29f6d]',
   },
   'gift idea': {
     label: 'Gift Idea',
-    bg: 'bg-rose-400/20',
-    text: 'text-rose-200',
-    border: 'border-rose-300/40',
+    bg: 'bg-[#d6403f]/15',
+    text: 'text-[#7f1d1d]',
+    border: 'border-[#d6403f]/40',
   },
   'party game tip': {
     label: 'Party Game Tip',
-    bg: 'bg-indigo-400/20',
-    text: 'text-indigo-200',
-    border: 'border-indigo-300/40',
+    bg: 'bg-[#5b4b9a]/18',
+    text: 'text-[#24194d]',
+    border: 'border-[#5b4b9a]/45',
   },
 };
 
 /**
- * Native `<dialog>` displaying the opened Advent surprise for December 1-25.
+ * Native `<dialog>` displaying the opened Advent surprise in the winter dusk palette.
  */
 export function AdventModal({
   entry,
@@ -138,27 +138,27 @@ export function AdventModal({
       aria-labelledby={titleId}
       onClose={handleClose}
       {...({ closedby: 'any' } as Record<string, string>)}
-      className="w-full max-w-md rounded-3xl text-slate-100 shadow-[0_24px_70px_rgba(0,0,0,0.78)]"
+      className="w-full max-w-md rounded-3xl text-[#24194d] shadow-[0_24px_70px_rgba(36,25,77,0.55)]"
     >
       {entry && badge && (
-        <div className="relative overflow-hidden rounded-3xl border border-amber-300/35 bg-gradient-to-b from-[#132554] via-[#0d1a3d] to-[#081028] p-6 sm:p-7">
-          {/* Festive Candy Stripe Top */}
+        <div className="relative overflow-hidden rounded-3xl border-2 border-white/85 bg-gradient-to-b from-white via-[#fdf6fb] to-[#fbd9c0]/65 p-6 sm:p-7">
+          {/* Top festive stripe */}
           <div
             aria-hidden="true"
             className="absolute inset-x-0 top-0 h-2"
             style={{
               background:
-                'repeating-linear-gradient(135deg, #e11d48 0 12px, #f8fafc 12px 24px, #16a34a 24px 36px)',
+                'repeating-linear-gradient(135deg, #5b4b9a 0 12px, #ffc96b 12px 24px, #d6403f 24px 36px)',
             }}
           />
 
           <div className="mt-1 flex items-start justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-display inline-flex h-10 min-w-10 items-center justify-center rounded-xl bg-amber-400 px-2.5 text-lg font-bold text-slate-950 shadow">
+              <span className="font-condensed inline-flex h-10 min-w-10 items-center justify-center rounded-full bg-[#5b4b9a] px-3.5 text-base font-bold tracking-wider text-white uppercase shadow">
                 Dec {entry.day}
               </span>
               <span
-                className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold ${badge.bg} ${badge.text} ${badge.border}`}
+                className={`font-condensed inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold tracking-wider uppercase ${badge.bg} ${badge.text} ${badge.border}`}
               >
                 {badge.label}
               </span>
@@ -169,7 +169,7 @@ export function AdventModal({
               autoFocus
               onClick={() => dialogRef.current?.close()}
               aria-label="Close surprise"
-              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200 transition hover:bg-white/15 hover:text-white"
+              className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-[#5b4b9a] text-white shadow-md transition hover:bg-[#493b82]"
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 stroke-current" fill="none" strokeWidth="2.4">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -177,21 +177,21 @@ export function AdventModal({
             </button>
           </div>
 
-          <h1 id={titleId} className="font-display mt-5 text-2xl font-bold text-white sm:text-3xl">
+          <h1 id={titleId} className="font-script mt-5 text-2xl text-[#24194d] sm:text-3xl">
             {entry.title}
           </h1>
 
-          <p className="mt-3 text-base leading-relaxed text-slate-200">
+          <p className="mt-3 text-base font-semibold leading-relaxed text-[#3b2d73]">
             {entry.body}
           </p>
 
-          <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+          <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#8b7fc7]/25 pt-4">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 disabled={!canPrev}
                 onClick={() => entry && onSelectDay?.(entry.day - 1)}
-                className="min-h-[44px] cursor-pointer rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-35"
+                className="font-condensed min-h-[44px] cursor-pointer rounded-full border border-[#8b7fc7]/45 bg-white px-4 py-2 text-xs font-bold tracking-wider text-[#3b2d73] uppercase transition hover:bg-[#f3c9d8]/35 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Prev Day
               </button>
@@ -199,7 +199,7 @@ export function AdventModal({
                 type="button"
                 disabled={!canNext}
                 onClick={() => entry && onSelectDay?.(entry.day + 1)}
-                className="min-h-[44px] cursor-pointer rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-35"
+                className="font-condensed min-h-[44px] cursor-pointer rounded-full border border-[#8b7fc7]/45 bg-white px-4 py-2 text-xs font-bold tracking-wider text-[#3b2d73] uppercase transition hover:bg-[#f3c9d8]/35 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Next Day
               </button>
@@ -208,7 +208,7 @@ export function AdventModal({
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
-              className="font-display min-h-[44px] cursor-pointer rounded-xl bg-amber-400 px-5 py-2 text-sm font-bold text-slate-950 shadow transition hover:bg-amber-300"
+              className="font-condensed min-h-[44px] cursor-pointer rounded-full border-2 border-white bg-[#5b4b9a] px-5 py-2 text-sm font-bold tracking-wider text-white uppercase shadow-md transition hover:bg-[#493b82]"
             >
               Done
             </button>

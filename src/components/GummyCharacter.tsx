@@ -118,10 +118,10 @@ export function GummyCharacter({
       aria-label={label}
       className={`group relative cursor-pointer select-none rounded-3xl p-1 transition-transform active:scale-95 focus-visible:outline-amber-300 ${className}`}
     >
-      {/* Subtle ground shadow */}
+      {/* Soft violet-tinted snow shadow so gummies stand out against pastel snow */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute right-4 bottom-1 left-4 h-3.5 rounded-full bg-slate-950/35 blur-sm"
+        className="pointer-events-none absolute right-4 bottom-1 left-4 h-3.5 rounded-full bg-[#3a2a6b]/35 blur-sm"
       />
 
       <motion.div
@@ -138,15 +138,15 @@ export function GummyCharacter({
             <radialGradient id={bodyGradId} cx="36%" cy="30%" r="68%">
               {isRed ? (
                 <>
-                  <stop offset="0%" stopColor="#ff8fa3" stopOpacity="0.96" />
-                  <stop offset="52%" stopColor="#f43f5e" stopOpacity="0.94" />
-                  <stop offset="100%" stopColor="#9f1239" stopOpacity="0.98" />
+                  <stop offset="0%" stopColor="#ff7b7a" stopOpacity="0.98" />
+                  <stop offset="52%" stopColor="#d6403f" stopOpacity="0.96" />
+                  <stop offset="100%" stopColor="#8e2124" stopOpacity="0.99" />
                 </>
               ) : (
                 <>
-                  <stop offset="0%" stopColor="#86efac" stopOpacity="0.96" />
-                  <stop offset="52%" stopColor="#22c55e" stopOpacity="0.94" />
-                  <stop offset="100%" stopColor="#14532d" stopOpacity="0.98" />
+                  <stop offset="0%" stopColor="#65b88f" stopOpacity="0.98" />
+                  <stop offset="52%" stopColor="#2f6b4f" stopOpacity="0.96" />
+                  <stop offset="100%" stopColor="#1b4331" stopOpacity="0.99" />
                 </>
               )}
             </radialGradient>
@@ -169,17 +169,17 @@ export function GummyCharacter({
             rx="15"
             ry="11"
             transform={`rotate(${isRed ? -22 : 22} ${isRed ? 38 : 142} 126)`}
-            fill={isRed ? '#e11d48' : '#16a34a'}
-            stroke="rgba(255,255,255,0.35)"
-            strokeWidth="2"
+            fill={isRed ? '#d6403f' : '#2f6b4f'}
+            stroke="rgba(255,255,255,0.55)"
+            strokeWidth="2.2"
           />
 
           {/* Main squishy jelly-blob body */}
           <path
             d="M42,88 C42,46 138,46 138,88 C148,118 148,158 134,174 C122,188 58,188 46,174 C32,158 32,118 42,88 Z"
             fill={`url(#${bodyGradId})`}
-            stroke="rgba(255,255,255,0.52)"
-            strokeWidth="3"
+            stroke="rgba(255,255,255,0.72)"
+            strokeWidth="3.2"
           />
 
           {/* Cute rounded gummy ears */}
@@ -187,23 +187,23 @@ export function GummyCharacter({
             cx="52"
             cy="64"
             r="14"
-            fill={isRed ? '#fb7185' : '#4ade80'}
-            stroke="rgba(255,255,255,0.45)"
+            fill={isRed ? '#e55c5b' : '#3d8563'}
+            stroke="rgba(255,255,255,0.6)"
             strokeWidth="2.2"
           />
           <circle
             cx="128"
             cy="64"
             r="14"
-            fill={isRed ? '#fb7185' : '#4ade80'}
-            stroke="rgba(255,255,255,0.45)"
+            fill={isRed ? '#e55c5b' : '#3d8563'}
+            stroke="rgba(255,255,255,0.6)"
             strokeWidth="2.2"
           />
 
           {/* Re-draw body top contour slightly so ears tuck softly behind */}
           <path
             d="M44,86 C48,50 132,50 136,86"
-            fill={isRed ? '#f43f5e' : '#22c55e'}
+            fill={isRed ? '#d6403f' : '#2f6b4f'}
             opacity="0.7"
           />
 
@@ -356,8 +356,8 @@ export function GummyCharacter({
               rx="16"
               ry="11.5"
               transform={`rotate(${isRed ? 18 : -18} ${isRed ? 142 : 38} 132)`}
-              fill={isRed ? '#fb7185' : '#4ade80'}
-              stroke="rgba(255,255,255,0.48)"
+              fill={isRed ? '#e55c5b' : '#3d8563'}
+              stroke="rgba(255,255,255,0.6)"
               strokeWidth="2.2"
             />
             {pose !== 'throw' && (

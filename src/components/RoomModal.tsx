@@ -11,8 +11,8 @@ interface RoomModalProps {
 
 /**
  * Native `<dialog>` modal for "Create a Room" / "Join with Code".
- * Uses `showModal()`, `closedby="any"` (with Safari pointer fallback),
- * Escape dismissal, and built-in browser focus containment & return.
+ * Restyled in the winter-dusk lavender/violet/peach palette while preserving
+ * native `showModal()`, `closedby="any"` + fallback, and focus behavior.
  */
 export function RoomModal({ mode, onClose, onSwitchMode }: RoomModalProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
@@ -25,7 +25,6 @@ export function RoomModal({ mode, onClose, onSwitchMode }: RoomModalProps) {
   const [roomCode, setRoomCode] = useState('');
   const [submittedNote, setSubmittedNote] = useState<string | null>(null);
 
-  // Sync React `mode` with native top-layer `<dialog>`
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -39,7 +38,6 @@ export function RoomModal({ mode, onClose, onSwitchMode }: RoomModalProps) {
     }
   }, [mode]);
 
-  // Light-dismiss fallback for browsers without `closedby` support (e.g. Safari)
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
@@ -98,21 +96,21 @@ export function RoomModal({ mode, onClose, onSwitchMode }: RoomModalProps) {
       aria-labelledby={titleId}
       onClose={handleClose}
       {...({ closedby: 'any' } as Record<string, string>)}
-      className="w-full max-w-md rounded-3xl text-slate-100 shadow-[0_24px_70px_rgba(0,0,0,0.75)]"
+      className="w-full max-w-md rounded-3xl text-[#24194d] shadow-[0_24px_70px_rgba(36,25,77,0.55)]"
     >
-      <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-b from-slate-900 via-[#0d1d42] to-slate-950 p-6 sm:p-7">
-        {/* Top decorative ribbon */}
+      <div className="relative overflow-hidden rounded-3xl border-2 border-white/85 bg-gradient-to-b from-white via-[#faf5ff] to-[#fbd9c0]/65 p-6 sm:p-7">
+        {/* Top festive dusk ribbon */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-500"
+          className="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-[#5b4b9a] via-[#ffc96b] to-[#d6403f]"
         />
 
-        <div className="flex items-start justify-between gap-4">
+        <div className="mt-1 flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold tracking-wider text-amber-300 uppercase">
+            <p className="font-condensed text-xs font-semibold tracking-widest text-[#5b4b9a] uppercase">
               {APP_CONFIG.name} Preview
             </p>
-            <h1 id={titleId} className="font-display mt-1 text-2xl font-bold text-white">
+            <h1 id={titleId} className="font-script mt-1 text-2xl text-[#24194d] sm:text-3xl">
               {isCreate ? 'Create a Holiday Room' : 'Join with Room Code'}
             </h1>
           </div>
@@ -121,7 +119,7 @@ export function RoomModal({ mode, onClose, onSwitchMode }: RoomModalProps) {
             type="button"
             onClick={() => dialogRef.current?.close()}
             aria-label="Close modal"
-            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200 transition hover:bg-white/15 hover:text-white"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-[#5b4b9a] text-white shadow-md transition hover:bg-[#493b82]"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 stroke-current" fill="none" strokeWidth="2.4">
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -130,17 +128,17 @@ export function RoomModal({ mode, onClose, onSwitchMode }: RoomModalProps) {
         </div>
 
         {/* Mode Switcher */}
-        <div className="mt-5 grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-slate-950/60 p-1">
+        <div className="mt-5 grid grid-cols-2 gap-2 rounded-full border border-[#8b7fc7]/35 bg-[#8b7fc7]/15 p-1">
           <button
             type="button"
             onClick={() => {
               setSubmittedNote(null);
               onSwitchMode('create');
             }}
-            className={`min-h-[44px] cursor-pointer rounded-xl px-3 py-2 text-sm font-semibold transition ${
+            className={`font-condensed min-h-[42px] cursor-pointer rounded-full px-3 py-2 text-sm font-bold tracking-wider uppercase transition ${
               isCreate
-                ? 'bg-rose-600 text-white shadow'
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-[#5b4b9a] text-white shadow'
+                : 'text-[#3b2d73] hover:text-[#24194d]'
             }`}
           >
             Create a Room
@@ -151,10 +149,10 @@ export function RoomModal({ mode, onClose, onSwitchMode }: RoomModalProps) {
               setSubmittedNote(null);
               onSwitchMode('join');
             }}
-            className={`min-h-[44px] cursor-pointer rounded-xl px-3 py-2 text-sm font-semibold transition ${
+            className={`font-condensed min-h-[42px] cursor-pointer rounded-full px-3 py-2 text-sm font-bold tracking-wider uppercase transition ${
               !isCreate
-                ? 'bg-emerald-700 text-white shadow'
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-[#2f6b4f] text-white shadow'
+                : 'text-[#3b2d73] hover:text-[#24194d]'
             }`}
           >
             Join with Code
@@ -166,7 +164,7 @@ export function RoomModal({ mode, onClose, onSwitchMode }: RoomModalProps) {
             <div>
               <label
                 htmlFor={hostInputId}
-                className="mb-1.5 block text-sm font-semibold text-slate-200"
+                className="mb-1.5 block text-sm font-bold text-[#24194d]"
               >
                 Host Name
               </label>
@@ -179,18 +177,18 @@ export function RoomModal({ mode, onClose, onSwitchMode }: RoomModalProps) {
                 onChange={(e) => setHostName(e.target.value)}
                 placeholder="e.g. Elf Captain Chris"
                 autoComplete="name"
-                className="min-h-[46px] w-full rounded-xl border border-white/20 bg-slate-950/75 px-4 py-2.5 text-base text-white placeholder:text-slate-400"
+                className="min-h-[46px] w-full rounded-2xl border-2 border-[#8b7fc7]/45 bg-white px-4 py-2.5 text-base text-[#24194d] placeholder:text-[#6b5ca5]/70"
               />
             </div>
           ) : (
             <div>
               <label
                 htmlFor={codeInputId}
-                className="mb-1.5 block text-sm font-semibold text-slate-200"
+                className="mb-1.5 block text-sm font-bold text-[#24194d]"
               >
                 Room Code
               </label>
-              <span id={hintId} className="mb-1.5 block text-xs text-slate-300/80">
+              <span id={hintId} className="mb-1.5 block text-xs font-medium text-[#4a3b86]">
                 Enter the 6-character code from your party host.
               </span>
               <input
@@ -203,7 +201,7 @@ export function RoomModal({ mode, onClose, onSwitchMode }: RoomModalProps) {
                 onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
                 placeholder="e.g. XMAS26"
                 maxLength={12}
-                className="min-h-[46px] w-full rounded-xl border border-white/20 bg-slate-950/75 px-4 py-2.5 font-mono text-base tracking-widest text-amber-200 uppercase placeholder:font-sans placeholder:tracking-normal placeholder:text-slate-400 placeholder:normal-case"
+                className="min-h-[46px] w-full rounded-2xl border-2 border-[#8b7fc7]/45 bg-white px-4 py-2.5 font-mono text-base tracking-widest text-[#5b4b9a] uppercase placeholder:font-sans placeholder:tracking-normal placeholder:text-[#6b5ca5]/70 placeholder:normal-case"
               />
             </div>
           )}
@@ -212,7 +210,7 @@ export function RoomModal({ mode, onClose, onSwitchMode }: RoomModalProps) {
             <div>
               <label
                 htmlFor={`${hostInputId}-guest`}
-                className="mb-1.5 block text-sm font-semibold text-slate-200"
+                className="mb-1.5 block text-sm font-bold text-[#24194d]"
               >
                 Your Nickname
               </label>
@@ -223,7 +221,7 @@ export function RoomModal({ mode, onClose, onSwitchMode }: RoomModalProps) {
                 onChange={(e) => setHostName(e.target.value)}
                 placeholder="e.g. Rudolph"
                 autoComplete="nickname"
-                className="min-h-[46px] w-full rounded-xl border border-white/20 bg-slate-950/75 px-4 py-2.5 text-base text-white placeholder:text-slate-400"
+                className="min-h-[46px] w-full rounded-2xl border-2 border-[#8b7fc7]/45 bg-white px-4 py-2.5 text-base text-[#24194d] placeholder:text-[#6b5ca5]/70"
               />
             </div>
           )}
@@ -232,7 +230,7 @@ export function RoomModal({ mode, onClose, onSwitchMode }: RoomModalProps) {
             <div
               role="status"
               aria-live="polite"
-              className="rounded-xl border border-amber-300/40 bg-amber-400/15 p-3.5 text-sm leading-relaxed text-amber-100"
+              className="rounded-2xl border border-[#ffc96b] bg-[#fff5dc] p-3.5 text-sm font-semibold leading-relaxed text-[#24194d]"
             >
               {submittedNote}
             </div>
@@ -242,13 +240,13 @@ export function RoomModal({ mode, onClose, onSwitchMode }: RoomModalProps) {
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
-              className="min-h-[44px] cursor-pointer rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/10"
+              className="font-condensed min-h-[44px] cursor-pointer rounded-full border border-[#8b7fc7]/45 bg-white px-5 py-2 text-sm font-bold tracking-wider text-[#3b2d73] uppercase transition hover:bg-[#f3c9d8]/35"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="font-display min-h-[44px] cursor-pointer rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 px-5 py-2 text-sm font-bold text-slate-950 shadow-md transition hover:brightness-110"
+              className="font-condensed min-h-[44px] cursor-pointer rounded-full border-2 border-white bg-[#5b4b9a] px-6 py-2 text-sm font-bold tracking-wider text-white uppercase shadow-md transition hover:bg-[#493b82]"
             >
               {isCreate ? 'Preview Room Setup' : 'Preview Join'}
             </button>

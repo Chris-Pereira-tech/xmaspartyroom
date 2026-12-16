@@ -13,12 +13,13 @@ interface Snowflake {
   driftPhase: number;
   driftSpeed: number;
   opacity: number;
+  isBokeh: boolean;
 }
 
 /**
- * Lightweight 60fps falling snow canvas with gentle wind drift.
- * Automatically caps particles on small screens, pauses when tab is hidden,
- * and drops to minimal static flakes when `prefers-reduced-motion` is enabled.
+ * 60fps canvas snowfall mixing crisp small flakes with soft bokeh-style snow orbs.
+ * Caps particles on small screens, pauses when hidden, and falls back to static flakes
+ * when `prefers-reduced-motion` is enabled.
  */
 export function SnowCanvas({ prefersReducedMotion, isPageHidden }: SnowCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -47,36 +48,59 @@ export function SnowCanvas({ prefersReducedMotion, isPageHidden }: SnowCanvasPro
     resize();
 
     const isMobile = width < 768;
-    const flakeCount = prefersReducedMotion ? 12 : isMobile ? 34 : 68;
+    const flakeCount = prefersReducedMotion ? 12 : isMobile ? 32 : 64;
 
-    const flakes: Snowflake[] = Array.from({ length: flakeCount }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      radius: 1.2 + Math.random() * (isMobile ? 2.4 : 3.0),
-      speedY: 0.45 + Math.random() * 1.05,
-      driftPhase: Math.random() * Math.PI * 2,
-      driftSpeed: 0.008 + Math.random() * 0.015,
-      opacity: 0.35 + Math.random() * 0.55,
-    }));
+    const flakes: Snowflake[] = Array.from({ length: flakeCount }, (_, idx) => {
+      const isBokeh = idx % 4 === 0;
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: isBokeh
+          ? 4.5 + Math.random() * (isMobile ? 4.5 : 7.5)
+          : 1.2 + Math.random() * (isMobile ? 2.1 : 2.6),
+        speedY: isBokeh ? 0.32 + Math.random() * 0.55 : 0.45 + Math.random() * 0.95,
+        driftPhase: Math.random() * Math.PI * 2,
+        driftSpeed: 0.008 + Math.random() * 0.015,
+        opacity: isBokeh ? 0.2 + Math.random() * 0.25 : 0.42 + Math.random() * 0.48,
+        isBokeh,
+      };
+    });
 
     const drawFrame = () => {
       ctx.clearRect(0, 0, width, height);
       for (const flake of flakes) {
-        ctx.beginPath();
-        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(248, 250, 252, ${flake.opacity})`;
-        ctx.fill();
+        if (flake.isBokeh) {
+          // Soft radial-gradient bokeh orb (GPU-friendly alternative to canvas blur filters)
+          const grad = ctx.createRadialGradient(
+            flake.x,
+            flake.y,
+            flake.radius * 0.12,
+            flake.x,
+            flake.y,
+            flake.radius
+          );
+          grad.addColorStop(0, `rgba(255, 255, 255, ${flake.opacity})`);
+          grad.addColorStop(0.6, `rgba(251, 217, 192, ${flake.opacity * 0.45})`);
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.beginPath();
+          ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+          ctx.fill();
+        }
       }
     };
 
-    // Reduced motion: render minimal static snow without continuous loop
     if (prefersReducedMotion) {
       drawFrame();
       window.addEventListener('resize', resize);
       return () => window.removeEventListener('resize', resize);
     }
 
-    // Pause animation loop while tab is hidden
     if (isPageHidden) {
       drawFrame();
       return;
@@ -92,8 +116,7 @@ export function SnowCanvas({ prefersReducedMotion, isPageHidden }: SnowCanvasPro
       for (const flake of flakes) {
         flake.y += flake.speedY * dt;
         flake.driftPhase += flake.driftSpeed * dt;
-        // Gentle wind sway + slight eastward breeze
-        flake.x += (Math.sin(flake.driftPhase) * 0.45 + 0.14) * dt;
+        flake.x += (Math.sin(flake.driftPhase) * 0.42 + 0.12) * dt;
 
         if (flake.y > height + flake.radius) {
           flake.y = -flake.radius * 2;
